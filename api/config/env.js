@@ -6,23 +6,38 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load root .env
+// Load root .env in local development
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
-const defaultUploadDir = process.env.VERCEL
+const nodeEnv = process.env.NODE_ENV || 'development';
+const isVercel = Boolean(process.env.VERCEL);
+const isProduction = nodeEnv === 'production' || isVercel;
+
+function requireProdEnv(name, devFallback) {
+  const value = process.env[name];
+  if (value && value.trim()) return value.trim();
+  if (isProduction) {
+    throw new Error(`Missing required production environment variable: ${name}`);
+  }
+  return devFallback;
+}
+
+const defaultUploadDir = isVercel
   ? path.join(os.tmpdir(), 'linoura-uploads')
   : path.resolve(__dirname, '../../', process.env.UPLOAD_DIR || './uploads');
 
 export const env = {
   port: Number(process.env.PORT) || 5000,
-  nodeEnv: process.env.NODE_ENV || 'development',
+  nodeEnv,
+  isVercel,
+  isProduction,
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   serverUrl: process.env.SERVER_URL || 'http://localhost:5000',
-  jwtSecret: process.env.JWT_SECRET || 'solenne-dev-jwt-secret-change-in-prod',
+  jwtSecret: requireProdEnv('JWT_SECRET', 'linoura-local-dev-jwt-secret'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
-  adminJwtSecret: process.env.ADMIN_JWT_SECRET || 'solenne-dev-admin-secret-change-in-prod',
+  adminJwtSecret: requireProdEnv('ADMIN_JWT_SECRET', 'linoura-local-dev-admin-secret'),
   adminJwtExpiresIn: process.env.ADMIN_JWT_EXPIRES_IN || '1d',
-  storageProvider: (process.env.STORAGE_PROVIDER || 'local').toLowerCase(),
+  storageProvider: (process.env.STORAGE_PROVIDER || (isProduction ? 'cloudinary' : 'local')).toLowerCase(),
   uploadDir: defaultUploadDir,
   maxFileSizeMb: Number(process.env.MAX_FILE_SIZE_MB) || 8,
   cloudinary: {
