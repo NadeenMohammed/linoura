@@ -1,8 +1,8 @@
 import fs from 'fs';
 import axios from 'axios';
 import { parse } from 'csv-parse/sync';
-import { prisma } from '../config/prisma.js';
-import { makeSlug, toNumber } from '../utils/helpers.js';
+import { prisma } from '../_config/prisma.js';
+import { makeSlug, toNumber } from '../_utils/helpers.js';
 
 const COLOR_HEX_MAP = {
   ivory: '#f4f1ea',

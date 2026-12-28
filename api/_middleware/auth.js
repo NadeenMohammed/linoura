@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
-import { env } from '../config/env.js';
-import { prisma } from '../config/prisma.js';
-import { ApiError } from '../utils/helpers.js';
+import { env } from '../_config/env.js';
+import { prisma } from '../_config/prisma.js';
+import { ApiError } from '../_utils/helpers.js';
 
 export function signUserToken(user) {
   return jwt.sign({ id: user.id, email: user.email, role: user.role }, env.jwtSecret, {

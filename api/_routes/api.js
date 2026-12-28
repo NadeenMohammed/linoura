@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { forgotPassword, getMe, login, register } from '../controllers/authController.js';
-import { addReview, getFilterFacets, getProductBySlug, listProducts } from '../controllers/productController.js';
+import { forgotPassword, getMe, login, register } from '../_controllers/authController.js';
+import { addReview, getFilterFacets, getProductBySlug, listProducts } from '../_controllers/productController.js';
 import {
   getBrandBySlug,
   getCategoryBySlug,
@@ -11,7 +11,7 @@ import {
   listCategories,
   listCollections,
   subscribeNewsletter,
-} from '../controllers/catalogController.js';
+} from '../_controllers/catalogController.js';
 import {
   addToCart,
   getCart,
@@ -20,7 +20,7 @@ import {
   toggleWishlist,
   updateCartItem,
   validateCoupon,
-} from '../controllers/cartWishlistController.js';
+} from '../_controllers/cartWishlistController.js';
 import {
   addAddress,
   createOrder,
@@ -29,8 +29,8 @@ import {
   getMyOrders,
   getOrderByNumber,
   updateProfile,
-} from '../controllers/orderController.js';
-import { optionalAuth, requireAuth } from '../middleware/auth.js';
+} from '../_controllers/orderController.js';
+import { optionalAuth, requireAuth } from '../_middleware/auth.js';
 
 const router = Router();
 

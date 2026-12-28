@@ -1,8 +1,8 @@
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
-import { prisma } from '../config/prisma.js';
-import { ApiError, asyncHandler } from '../utils/helpers.js';
-import { signAdminToken, signUserToken } from '../middleware/auth.js';
+import { prisma } from '../_config/prisma.js';
+import { ApiError, asyncHandler } from '../_utils/helpers.js';
+import { signAdminToken, signUserToken } from '../_middleware/auth.js';
 
 export const register = asyncHandler(async (req, res) => {
   const { email, password, firstName, lastName, phone, company } = req.body;

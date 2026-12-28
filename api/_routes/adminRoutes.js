@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { adminLogin } from '../controllers/authController.js';
+import { adminLogin } from '../_controllers/authController.js';
 import {
   adminCreateBrand,
   adminCreateCategory,
@@ -27,10 +27,10 @@ import {
   adminUpdateSettings,
   getDashboardStats,
   uploadSingleImage,
-} from '../controllers/adminController.js';
-import { listBrands, listCategories } from '../controllers/catalogController.js';
-import { requireAdmin } from '../middleware/auth.js';
-import { uploadImage, uploadImportFile } from '../middleware/upload.js';
+} from '../_controllers/adminController.js';
+import { listBrands, listCategories } from '../_controllers/catalogController.js';
+import { requireAdmin } from '../_middleware/auth.js';
+import { uploadImage, uploadImportFile } from '../_middleware/upload.js';
 
 const router = Router();
 

@@ -3,10 +3,10 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
-import { env } from './config/env.js';
-import apiRoutes from './routes/api.js';
-import adminRoutes from './routes/adminRoutes.js';
-import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { env } from './_config/env.js';
+import apiRoutes from './_routes/api.js';
+import adminRoutes from './_routes/adminRoutes.js';
+import { errorHandler, notFoundHandler } from './_middleware/errorHandler.js';
 
 const app = express();
 

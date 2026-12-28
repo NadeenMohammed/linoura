@@ -1,5 +1,5 @@
-import { prisma } from '../config/prisma.js';
-import { ApiError, asyncHandler } from '../utils/helpers.js';
+import { prisma } from '../_config/prisma.js';
+import { ApiError, asyncHandler } from '../_utils/helpers.js';
 
 export const getNavigation = asyncHandler(async (_req, res) => {
   const categories = await prisma.category.findMany({

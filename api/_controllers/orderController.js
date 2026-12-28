@@ -1,5 +1,5 @@
-import { prisma } from '../config/prisma.js';
-import { ApiError, asyncHandler, generateOrderNumber } from '../utils/helpers.js';
+import { prisma } from '../_config/prisma.js';
+import { ApiError, asyncHandler, generateOrderNumber } from '../_utils/helpers.js';
 
 export const createOrder = asyncHandler(async (req, res) => {
   const {

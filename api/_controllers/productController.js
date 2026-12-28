@@ -1,5 +1,5 @@
-import { prisma } from '../config/prisma.js';
-import { ApiError, asyncHandler, formatProductResponse, parsePagination } from '../utils/helpers.js';
+import { prisma } from '../_config/prisma.js';
+import { ApiError, asyncHandler, formatProductResponse, parsePagination } from '../_utils/helpers.js';
 
 export const listProducts = asyncHandler(async (req, res) => {
   const { page, limit, skip } = parsePagination(req.query, 24, 100);

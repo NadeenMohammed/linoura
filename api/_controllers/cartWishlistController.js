@@ -1,5 +1,5 @@
-import { prisma } from '../config/prisma.js';
-import { ApiError, asyncHandler } from '../utils/helpers.js';
+import { prisma } from '../_config/prisma.js';
+import { ApiError, asyncHandler } from '../_utils/helpers.js';
 
 async function getOrCreateCart(req) {
   const customerId = req.user?.customer?.id || null;

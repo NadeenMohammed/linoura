@@ -2,8 +2,8 @@ import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
 import crypto from 'crypto';
-import { env } from '../config/env.js';
-import { ApiError } from '../utils/helpers.js';
+import { env } from '../_config/env.js';
+import { ApiError } from '../_utils/helpers.js';
 
 const tempDir = path.join(env.uploadDir, 'temp');
 if (!fs.existsSync(tempDir)) {
