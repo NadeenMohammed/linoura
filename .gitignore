@@ -1,23 +1,17 @@
 # Dependencies
 node_modules/
-client/node_modules/
-server/node_modules/
 
 # Environment variables (NEVER commit secrets)
 .env
 .env.local
 .env.*.local
-client/.env
-server/.env
 
 # Build outputs
 dist/
-client/dist/
 build/
 
 # Uploaded runtime files
 uploads/
-server/uploads/
 
 # Logs & OS files
 *.log

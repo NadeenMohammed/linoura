@@ -1,93 +1,56 @@
-# SOLENNE — Luxury Furniture & Living E-Commerce Platform
+# LINOURA — Luxury Furniture & Living E-Commerce Platform
 
-A custom-built, production-ready luxury furniture, lighting, rugs, and home decor e-commerce application inspired by Scandinavian editorial retail aesthetics.
+A unified, single-root full-stack luxury furniture, lighting, rugs, and home decor e-commerce application built with **React + Vite**, **Node.js + Express**, **MySQL + Prisma ORM**, and **Bootstrap 5**.
 
-## Technology Stack
+## Project Structure
 
-- **Frontend (`/client`)**: React 18, Vite, JavaScript, Bootstrap 5, React Bootstrap, SCSS, React Router v6, Axios, Lucide Icons, Recharts
-- **Backend (`/server`)**: Node.js, Express.js, REST API, JWT Authentication, Multer (local or Cloudinary storage provider), bcryptjs
-- **Database (`/prisma`)**: MySQL + Prisma ORM (24 normalized models)
+```
+├── src/          # Entire React frontend (storefront, pages, components, admin dashboard, styles)
+├── api/          # Node.js / Express serverless API (routes, controllers, middleware, services, config)
+├── prisma/       # MySQL schema & seed script
+├── public/       # Static assets (logo, favicon, etc.)
+├── index.html    # Vite HTML entry
+├── vite.config.js
+├── vercel.json   # Unified Vercel deployment config
+└── package.json  # Single root package.json
+```
 
 ## Quick Start
 
-### 1. Configure Environment Variables
+### 1. Environment Variables
+Copy `.env.example` to `.env` and configure your MySQL `DATABASE_URL` (with `?sslaccept=strict` for TiDB Cloud or cloud SSL MySQL).
 
-Copy `.env.example` to `.env` in the project root and set your MySQL connection string:
-
-```env
-DATABASE_URL="mysql://root:yourpassword@localhost:3306/solenne_store"
-JWT_SECRET="your-strong-secret"
-ADMIN_JWT_SECRET="your-strong-admin-secret"
-STORAGE_PROVIDER="local"
-```
-
-### 2. Install Dependencies
-
+### 2. Install Dependencies (One Command)
 ```bash
-npm run install:all
+npm install
 ```
 
-### 3. Generate Prisma Client, Run Migrations & Seed Database
-
-Make sure MySQL is running and the `solenne_store` database exists, then:
-
+### 3. Generate Prisma Client, Sync Schema & Seed
 ```bash
 npm run prisma:generate
-npm run prisma:migrate -- --name init
+npm run prisma:push
 npm run prisma:seed
 ```
 
-Default seeded admin credentials (change immediately in production):
-- URL: `http://localhost:5173/admin/login`
-- Email: `admin@solenne.ae`
-- Password: `ChangeMe123!`
+Default admin credentials (change immediately in production):
+- **URL:** `/admin/login`
+- **Email:** `admin@linoura.com`
+- **Password:** `ChangeMe123!`
 
-### 4. Run Development Servers
-
-Start backend and frontend in separate terminals:
-
+### 4. Local Development
+Run the API and frontend in two terminals:
 ```bash
-npm run dev:server   # Express API on http://localhost:5000
-npm run dev:client   # Vite React App on http://localhost:5173
+npm run dev:api   # Express API on http://localhost:5001
+npm run dev       # Vite frontend on http://localhost:5173 (proxies /api -> 5001)
 ```
 
-### 5. Build for Production
+### 5. Deploy to Vercel
+Connect this single GitHub repository to Vercel and add these Environment Variables:
+- `DATABASE_URL`
+- `JWT_SECRET`
+- `ADMIN_JWT_SECRET`
+- `NODE_ENV=production`
+- `STORAGE_PROVIDER=local` *(or `cloudinary` with Cloudinary credentials for persistent uploads)*
+- `VITE_API_URL=/api`
 
-```bash
-npm run build:client
-npm run start:server
-```
-
-## Catalog Import System
-
-Navigate to **Admin Dashboard → Import Catalog** (`/admin/import`):
-- **Remote Storefront Sync**: Attempts paginated Shopify-compatible `/products.json` discovery. If a target site blocks automated requests, the job logs the exact HTTP status/reason without silently skipping products.
-- **CSV / JSON Upload**: Supports Shopify CSV exports or structured JSON files with automatic duplicate detection by `sourceUrl`, `sourceProductId`, or `slug`, plus full import reports (`totalCategories`, `totalDiscovered`, `importedCount`, `updatedCount`, `duplicateCount`, `missingImages`, `needsReview`, `failedCount`).
-
-## Key REST API Endpoints
-
-### Storefront
-- `GET /api/home` — Homepage data (banners, featured categories, collections, brands, product rows)
-- `GET /api/navigation` — Dynamic database-driven mega menu categories & brands
-- `GET /api/products` — Filtered, sorted, paginated product listing
-- `GET /api/products/facets` — Filter options (brands, categories, colors, sizes, materials, price range)
-- `GET /api/products/:slug` — Product details, variants, gallery, reviews & related items
-- `GET /api/categories` / `GET /api/brands` / `GET /api/collections`
-- `GET/POST/PUT/DELETE /api/cart` & `POST /api/cart/coupon`
-- `GET /api/wishlist` & `POST /api/wishlist/toggle`
-- `POST /api/orders` & `GET /api/orders/:orderNumber`
-- `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/forgot-password`, `GET /api/auth/me`
-- `POST /api/newsletter`
-
-### Admin (`/api/admin`, protected by `requireAdmin` JWT)
-- `POST /api/admin/login`
-- `GET /api/admin/dashboard`
-- `POST /api/admin/upload`
-- `GET/POST/PUT/DELETE /api/admin/products` & `POST /api/admin/products/:id/duplicate`
-- `GET/POST/PUT/DELETE /api/admin/categories`
-- `GET/POST/PUT/DELETE /api/admin/brands`
-- `GET/PUT /api/admin/orders` & `GET /api/admin/orders/export`
-- `GET /api/admin/customers`
-- `GET/POST/DELETE /api/admin/banners` & `GET /api/admin/newsletter`
-- `GET/PUT /api/admin/settings`
-- `GET /api/admin/imports`, `POST /api/admin/imports/remote`, `POST /api/admin/imports/file`
+Vercel builds the React app to `dist/` and runs `api/index.js` as a serverless function handling all `/api/*` endpoints.

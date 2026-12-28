@@ -6,8 +6,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load root .env if present, else server/.env
-dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+// Load root .env
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 const defaultUploadDir = process.env.VERCEL
