@@ -2,7 +2,8 @@
   "name": "solenne-luxury-ecommerce",
   "version": "1.0.0",
   "private": true,
-  "description": "SOLENNE — Luxury Furniture, Lighting, Rugs & Home Decor E-Commerce Platform",
+  "type": "module",
+  "description": "LINOURA — Luxury Furniture, Lighting, Rugs & Home Decor E-Commerce Platform",
   "scripts": {
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",

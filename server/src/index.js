@@ -15,7 +15,9 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
     origin: (origin, cb) => {
-      if (!origin || origin === env.clientUrl || env.nodeEnv === 'development') return cb(null, true);
+      if (!origin || origin === env.clientUrl || env.nodeEnv === 'development' || process.env.VERCEL) {
+        return cb(null, true);
+      }
       return cb(new Error('Not allowed by CORS'));
     },
     credentials: true,
@@ -40,7 +42,7 @@ app.use('/uploads', express.static(env.uploadDir));
 
 // Health check
 app.get('/api/health', (_req, res) => {
-  res.json({ success: true, status: 'ok', service: 'SOLENNE API', storage: env.storageProvider });
+  res.json({ success: true, status: 'ok', service: 'LINOURA API', storage: env.storageProvider });
 });
 
 // Routes
@@ -51,6 +53,10 @@ app.use('/api', apiRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-app.listen(env.port, () => {
-  console.log(`SOLENNE API server listening on http://localhost:${env.port}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(env.port, () => {
+    console.log(`LINOURA API server listening on http://localhost:${env.port}`);
+  });
+}
+
+export default app;
